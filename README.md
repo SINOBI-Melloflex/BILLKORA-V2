@@ -70,3 +70,13 @@ Your data is not touched by updates. A database backup is saved before every upd
 ভার্সন 1.2.5 থেকে বাম মেনু যেকোনো স্ক্রিনে পুরো উচ্চতা নেয়। এর জন্য কোনো সেটিং বা জুম বদলাতে হয় না। ব্রাউজারের নিজের জুম 100% রাখুন।
 <!-- BK-UPDATE-END -->
 
+
+
+## What's new in 1.3.3
+
+- **Push missing to Router**: creates PPPoE users that exist in billing but not on the MikroTik. Existing router users are never changed.
+- **Duplicate protection**: usernames are compared without caring about upper or lower case, and repeated names are skipped, so no duplicate is created in billing or on the router.
+- **Pool check**: if a customer's IP pool does not exist on the router, the user is created with the profile only, so the router no longer rejects it.
+- **Gentle push**: one user every 0.4 seconds, at most 50 per click. Click again for the rest. This is kind to small routers such as the hAP lite.
+- **Enable / Disable button** on every row of Customer Management (Disable, Enable or Resume, depending on status).
+- **Updating**: open BillKora and press Check for update. Your data is backed up automatically first.
