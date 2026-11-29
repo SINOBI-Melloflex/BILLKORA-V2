@@ -36,14 +36,14 @@ var CSS=[
  '@media (prefers-reduced-motion:reduce){.mti-ov *{animation:none!important;transition:none!important}}'
 ].join('');
 var QT={
- hello:"Hi! I'm your migration assistant.\nI'll bring your PPPoE users, passwords and profiles straight from your MikroTik, so you don't need any billing file.\n\nI only READ from the router. Nothing is changed and nobody gets disconnected.",
+ hello:"Hi! I'm your migration assistant.\nI'll bring your PPPoE users, passwords and profiles straight from your MikroTik, so you don't need any billing file.\n\nThe import itself only reads your users, passwords and profiles, so nobody gets disconnected. After that, BillKora uses the same router user with READ and WRITE permission to enable or disable customers when their bill is paid or expires.",
  which:"Which router should I read from?",
  ip:"What is your MikroTik's IP address? It is the address you use in WinBox, for example 192.168.88.1.",
  port:"Which API port does it use? Most routers use 8728, so you can just continue.",
- user:"Which username should I log in with? A read-only user is enough.",
+ user:"Which username should I log in with? Use a router user with READ, WRITE and API permission. BillKora needs it to disable and enable customers when their bill expires or is paid.",
  pass:"And its password? It stays on this PC and is only used for this one read.",
  admin:"Last one. To keep your system safe, please type your BillKora admin password.",
- read:"Perfect, thank you! Give me a moment while I read your router. Remember, I only look, I never change anything."
+ read:"Perfect, thank you! Give me a moment while I read your router. This step only reads. Billing will use write permission later."
 };
 var CFG={
  ip:{type:'text',ph:'e.g. 192.168.88.1',key:'ip'},
@@ -223,7 +223,7 @@ function openBox(){
  D={};setPath();
  OV=el('div','mti-ov');
  var p=el('div','mti-p'),h=el('div','mti-h'),ti=el('div','mti-ti'),x=el('div','mti-x');
- ti.innerHTML='Import from MikroTik<small>Read only. Your router stays untouched.</small>';
+ ti.innerHTML='Import from MikroTik<small>Needs a router user with read, write and api permission</small>';
  x.textContent='\u2715';x.onclick=closeBox;
  h.appendChild(ti);h.appendChild(x);
  dotsEl=el('div','mti-dots');chat=el('div','mti-c');ctl=el('div','mti-k');
@@ -241,6 +241,41 @@ function inject(){
  d.appendChild(w);
  document.getElementById('mtImpBtn').onclick=function(e){e.stopPropagation();openBox()};
 }
-new MutationObserver(inject).observe(document.body,{childList:true,subtree:true});
+function injPush(){
+ var b=document.querySelector('button[onclick*="c3sync"]');
+ if(!b||document.getElementById('mtPushAll'))return;
+ var n=document.createElement('button');n.className=b.className;n.id='mtPushAll';n.type='button';n.textContent='Push missing to Router';
+ n.onclick=function(){
+  var pw=prompt('Type your BillKora admin password to create missing PPPoE users on the router');if(!pw)return;
+  n.disabled=true;
+  fetch('/api/mtimport/pushall',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({adminPass:pw})})
+  .then(function(r){return r.json()}).then(function(j){
+   n.disabled=false;if(!j.ok)throw new Error(j.error||'Failed');
+   alert('Created on router: '+j.created.length+(j.created.length?' ('+j.created.join(', ')+')':'')+'\nAlready on router: '+j.exists+(j.skipped.length?'\nSkipped: '+j.skipped.join('; '):''));
+  }).catch(function(e){n.disabled=false;alert('Failed: '+e.message)});
+ };
+ b.parentNode.insertBefore(n,b.nextSibling);
+}
+function injTog(){
+ document.querySelectorAll('tbody tr').forEach(function(tr){
+  var v=Array.prototype.slice.call(tr.querySelectorAll('button')).filter(function(x){return x.textContent.trim()==='View'})[0];
+  if(!v)return;
+  var m=(v.getAttribute('onclick')||'').match(/'([^']+)'/);if(!m)return;
+  var td=tr.querySelectorAll('td');if(td.length<3)return;
+  var st=td[td.length-2].textContent.trim().toLowerCase();
+  if(tr.getAttribute('data-tog')===st)return;
+  tr.setAttribute('data-tog',st);
+  var old=tr.querySelector('.mtTog');if(old)old.remove();
+  var act=null,lab='';
+  if(st.indexOf('active')===0){act='disconnect';lab='Disable'}
+  else if(st.indexOf('disconnected')===0){act='reconnect';lab='Enable'}
+  else if(st.indexOf('paused')===0){act='resume';lab='Resume'}
+  if(!act)return;
+  var b=document.createElement('button');b.type='button';b.textContent=lab;b.className=v.className+' mtTog';b.style.marginLeft='6px';
+  b.onclick=function(){if(typeof c3a==='function')c3a(m[1],act);else alert('c3a not found')};
+  v.parentNode.appendChild(b);
+ });
+}
+new MutationObserver(function(){inject();injPush();injTog()}).observe(document.body,{childList:true,subtree:true});
 inject();
 })();
