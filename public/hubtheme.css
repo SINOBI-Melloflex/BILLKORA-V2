@@ -1,0 +1,46 @@
+/* BillKora HUBTHEME - recolours the Migration Assistant (wizard3). Colours and photo only, no logic. */
+body[data-pg=hub] .x3{background:radial-gradient(1100px 480px at 10% -10%,rgba(232,100,60,.16),transparent 60%),#0d1014;border:1px solid #232a33;border-left:5px solid #e8643c;box-shadow:inset 0 0 40px rgba(232,100,60,.05),0 16px 34px rgba(18,21,26,.22);color:#e2e6ec}
+body[data-pg=hub] .x3::before{content:"";position:absolute;top:0;right:0;bottom:0;width:48%;background:linear-gradient(rgba(232,100,60,.10),rgba(13,16,20,.35)),url(images/n01.jpg) 50% 35%/cover;filter:saturate(.8);opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%);pointer-events:none}
+body[data-pg=hub] .x3g{background-image:linear-gradient(rgba(232,100,60,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(232,100,60,.06) 1px,transparent 1px)}
+@keyframes x4p{50%{box-shadow:0 0 4px #e8643c}}
+@keyframes x4o{50%{transform:scale(1.08);box-shadow:0 0 34px rgba(232,100,60,.85)}}
+body[data-pg=hub] .x3s i{border-color:#3a4552}
+body[data-pg=hub] .x3s.on i{border-color:#e8643c;color:#ff8a5c;box-shadow:0 0 14px #e8643c;animation:x4p 1.6s infinite}
+body[data-pg=hub] .x3s.d i{background:#3fd1c4;border-color:#3fd1c4;color:#04201d}
+body[data-pg=hub] .x3steps u{background:#2a3441}
+body[data-pg=hub] .x3o{background:radial-gradient(circle at 30% 30%,#ffd2bd,#e8643c 60%,#4a1c0c);box-shadow:0 0 22px rgba(232,100,60,.55);animation:x4o 3s ease-in-out infinite}
+body[data-pg=hub] .x3t{background:rgba(27,32,39,.88);border:1px solid #2e3744;color:#e7eaee}
+body[data-pg=hub] .x3t.cur::after{background:#ff8a5c}
+body[data-pg=hub] .x3b{background:#e8643c;box-shadow:0 0 18px rgba(232,100,60,.3)}
+body[data-pg=hub] .x3b:hover{background:#d4532c}
+body[data-pg=hub] .x3b.g{background:transparent;border:1px solid #3a4552;color:#c9d0da;box-shadow:none}
+body[data-pg=hub] .x3b.g:hover{border-color:#e8643c;color:#fff}
+body[data-pg=hub] .x3i,body[data-pg=hub] .x3in,body[data-pg=hub] .x3in input,body[data-pg=hub] .x3f input,body[data-pg=hub] .x3f select{background:#0b0e12;border-color:#2e3744;color:#e7eaee}
+body[data-pg=hub] .x3in input{background:transparent;border:0}
+body[data-pg=hub] .x3i:focus,body[data-pg=hub] .x3f input:focus{border-color:#e8643c;box-shadow:0 0 14px rgba(232,100,60,.35)}
+body[data-pg=hub] .x3in span{color:#ff8a5c}
+body[data-pg=hub] .x3q small,body[data-pg=hub] .x3drop span,body[data-pg=hub] .x3f label,body[data-pg=hub] .x3cnt span,body[data-pg=hub] .x3st span,body[data-pg=hub] .x3pc{color:#8b95a3}
+body[data-pg=hub] .x3drop{border-color:#4a5666;background:rgba(27,32,39,.55)}
+body[data-pg=hub] .x3drop.on{border-color:#e8643c;background:rgba(232,100,60,.08)}
+body[data-pg=hub] .x3pl{background:linear-gradient(90deg,transparent,#e8643c,transparent)}
+body[data-pg=hub] .x3rad{border-color:#3a4552;background:repeating-radial-gradient(circle,transparent 0 22px,rgba(232,100,60,.2) 23px 24px)}
+body[data-pg=hub] .x3rad div{background:conic-gradient(from 0deg,rgba(232,100,60,.6),transparent 28%)}
+body[data-pg=hub] .x3cnt b,body[data-pg=hub] .x3st b{color:#ff8a5c;text-shadow:0 0 14px rgba(232,100,60,.6)}
+body[data-pg=hub] .x3ci i{border-color:#3a4552}
+body[data-pg=hub] .x3ci.run i{border-color:#e8643c #e8643c transparent transparent}
+body[data-pg=hub] .x3ci.ok i{background:#3fd1c4;border-color:#3fd1c4}
+body[data-pg=hub] .x3card,body[data-pg=hub] .x3st div{background:rgba(27,32,39,.78);border-color:#2e3744}
+body[data-pg=hub] .x3t2 th{color:#8b95a3;border-bottom-color:#2e3744}
+body[data-pg=hub] .x3t2 td{border-bottom-color:#232a33}
+body[data-pg=hub] .x3t2 select{background:#0b0e12;border-color:#2e3744;color:#e7eaee}
+body[data-pg=hub] .x3pb{background:#1b2027}
+body[data-pg=hub] .x3pb div{background:linear-gradient(90deg,#e8643c,#3fd1c4);box-shadow:0 0 14px rgba(232,100,60,.6)}
+body[data-pg=hub] .x3term{background:#07090c;border-color:#232a33;color:#9ee7df}
+body[data-pg=hub] .x3term .g{color:#3fd1c4}
+body[data-pg=hub] .x3chip{border-color:#3a4552}
+body[data-pg=hub] .x3chip.ok{border-color:#3fd1c4;color:#3fd1c4}
+body[data-pg=hub] .x3ok{background:rgba(63,209,196,.1);border-color:#3fd1c4;color:#3fd1c4}
+body[data-pg=hub] .x3tk{background:#3fd1c4;box-shadow:0 0 10px #3fd1c4}
+body[data-pg=hub] .x3win svg{stroke:#3fd1c4}
+body[data-pg=hub] .x3win circle{filter:drop-shadow(0 0 8px #3fd1c4)}
+body[data-pg=hub] .x3main{position:relative;z-index:1}

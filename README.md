@@ -80,3 +80,12 @@ Your data is not touched by updates. A database backup is saved before every upd
 - **Gentle push**: one user every 0.4 seconds, at most 50 per click. Click again for the rest. This is kind to small routers such as the hAP lite.
 - **Enable / Disable button** on every row of Customer Management (Disable, Enable or Resume, depending on status).
 - **Updating**: open BillKora and press Check for update. Your data is backed up automatically first.
+
+## What is new in 1.4.0
+
+- New premium design on every page, with photos and animations
+- Import from MikroTik is now a chat assistant. It only reads the router, nobody is disconnected
+- It scans users, profiles, IP pools and queues, then asks the monthly bill of each profile
+- Billing month can be 30 or 40 days
+- Router comments are never overwritten
+- The whole dashboard fits at 100 percent zoom

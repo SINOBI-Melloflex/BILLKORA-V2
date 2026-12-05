@@ -1,5 +1,6 @@
 const crypto=require('crypto'),mt=require('./mt.js');
 const H=s=>crypto.createHash('sha256').update(String(s)).digest('hex');
+const CYC=db=>{const n=parseInt(db&&db.settings&&db.settings.cycleDays,10);return n>0&&n<=90?n:30};
 const p2=n=>String(n).padStart(2,'0');
 const fmt=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
 const today=()=>fmt(new Date());
@@ -50,7 +51,7 @@ async function action(db,c,act,b,save,now,uid){
   return 'Resumed. Valid until '+(ex||'no limit')+note(r);
  }
  if(act==='recharge'){
-  const m=Math.min(24,Math.max(1,parseInt(b.months,10)||1)),days=m*30;
+  const m=Math.min(24,Math.max(1,parseInt(b.months,10)||1)),days=m*CYC(db);
   const base=c.expiry&&c.expiry>t?c.expiry:t;c.expiry=addDays(base,days);
   const inv=db.invoices.filter(i=>i.customerId===c.id&&i.status==='due').sort((x,y)=>String(x.issued).localeCompare(String(y.issued)))[0];
   if(inv){inv.status='paid';inv.paidOn=now();inv.applied=true;db.payments.push({id:uid('pm'),no:'PAY-'+(db.seq=(db.seq||1000)+1),customerId:c.id,invoiceId:inv.id,amount:inv.amount,method:String(b.method||'Cash').slice(0,30),date:now()})}
@@ -98,6 +99,7 @@ async function syncUsers(db,d,save,uid,now){
  save();return{added:added,skipped:skipped,total:u.secrets.length};
 }
 module.exports=function(col,id,act,M,b,ok,bad,db,save,uid,now,str){
+ if(require('./mtscan.js')(col,id,act,M,b,ok,bad,db,save,uid,now,str))return true;
  if(col==='mtlive'&&M==='GET'){
   getLive(db).then(v=>ok(v.ok?{ok:true,router:v.router,online:v.online,secrets:v.secrets}:v)).catch(e=>bad(e.message,500));return true;
  }
@@ -145,7 +147,7 @@ module.exports.jobs=function(getDb,save){
    for(const i of db.invoices){
     if(i.status==='paid'&&!i.applied){
      i.applied=true;ch=true;const c=db.customers.find(x=>x.id===i.customerId);if(!c)continue;
-     const base=c.expiry&&c.expiry>t?c.expiry:t;c.expiry=addDays(base,30);
+     const base=c.expiry&&c.expiry>t?c.expiry:t;c.expiry=addDays(base,CYC(db));
      if(c.status==='suspended')c.status='active';
      if(c.status==='active')c.routerPending='enable';
     }

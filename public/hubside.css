@@ -1,0 +1,23 @@
+/* BillKora HUB-SIDE - makes sidebar/topbar match on Migration page. Does not touch migration content. */
+body[data-pg=hub]{--paper:#f2efe8;--card:#fffdf8;--line:#e3ded3;--gr:#12151a;--cu:#e8643c;--cu2:#ff8a5c;--teal:#0e8f84}
+body[data-pg=hub]{background:radial-gradient(circle,#d6d0c0 1px,transparent 1.3px) 0 0/24px 24px,#f2efe8!important}
+body[data-pg=hub] .side{background:linear-gradient(180deg,#0e1115,#151a21)!important;border-right:1px solid #232a33;box-shadow:none}
+body[data-pg=hub] .erp-brand{background:#ffffff08;border:1px solid #ffffff12;border-radius:14px}
+body[data-pg=hub] .erp-brand small{color:var(--cu2)}
+body[data-pg=hub] .side>a{color:#aeb7c2;border-radius:10px;border:0;border-left:3px solid transparent;transition:all .18s}
+body[data-pg=hub] .side>a:hover{background:#ffffff0a;color:#fff}
+body[data-pg=hub] .side>a.on{background:linear-gradient(90deg,#e8643c26,transparent)!important;color:#fff;border-left-color:var(--cu);box-shadow:none}
+body[data-pg=hub] .pd-sys{background:#ffffff08;border:1px solid #ffffff14}
+body[data-pg=hub] .pd-sys b{color:#3fd1c4}
+body[data-pg=hub] .pd-sys i{background:#3fd1c4;box-shadow:none}
+body[data-pg=hub] .erp-art{position:relative;overflow:hidden;height:170px;background:#12151a!important;border:1px solid #ffffff14;border-radius:16px}
+body[data-pg=hub] .erp-art::before{content:"";position:absolute;inset:-12%;background:url(images/n04.jpg) 55% 25%/cover;filter:saturate(.8);animation:hbKb 22s ease-in-out infinite alternate}
+body[data-pg=hub] .erp-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,21,26,.05) 30%,rgba(18,21,26,.88))}
+@keyframes hbKb{from{transform:scale(1)}to{transform:scale(1.14) translate(-3%,-2%)}}
+body[data-pg=hub] .pd-tag{color:#d9dde3;position:relative;z-index:2}
+body[data-pg=hub] .top{background:rgba(242,239,232,.86)!important;border-bottom:1px solid var(--line);box-shadow:none}
+body[data-pg=hub] .pd-s{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:12px;box-shadow:none}
+body[data-pg=hub] .er-ic,body[data-pg=hub] .er-pb{background:var(--card);border:1px solid var(--line);box-shadow:none;border-radius:12px}
+body[data-pg=hub] .av{background:var(--gr);color:var(--cu2);border:2px solid var(--cu);box-shadow:none}
+body[data-pg=hub] #bkUpd{background:var(--gr)!important;border:1px solid var(--cu)!important;color:#fff!important;box-shadow:none;border-radius:10px!important}
+body[data-pg=hub] .er-foot{background:var(--gr)!important;color:#9aa5b2;border-top:3px solid var(--cu)}

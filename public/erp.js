@@ -36,7 +36,7 @@ window.bkPm=function(){var m=g('pm');m.style.display=m.style.display==='block'?'
 try{if(localStorage.getItem('bkdark')==='1')dark(true)}catch(e){}
 
 window.P=function(t,h){var h1=g('ttl');if(h1)h1.textContent=t;g('v').innerHTML=(t==='Dashboard'?'':'<h2 class="pt">'+esc(t)+'</h2>')+h;icons();window.scrollTo(0,0)};
-function foot(){var m=document.querySelector('.main');if(m&&!m.querySelector('.er-foot'))m.insertAdjacentHTML('beforeend','<div class="er-foot"><span>&copy; '+new Date().getFullYear()+' BillKora ISP Management System. All rights reserved.</span><span>Powered by Innovation</span></div>')}
+function foot(){var m=document.querySelector('.main');if(m&&!m.querySelector('.er-foot'))m.insertAdjacentHTML('beforeend','<div class="er-foot"><span>&copy; '+new Date().getFullYear()+' BillKora ISP Management System. All rights reserved.</span><span>Powered by SD SIFAT (SINOBI-MELOFLEX)</span></div>')}
 
 /* modules whose backend is not built yet */
 function mod(key,title,phase,items,note){V[key]=function(){P(title,'<div class="card er-mod"><span class="er-ph">'+phase+'</span><h3>'+title+'</h3><p>'+note+'</p><ul>'+items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>');return Promise.resolve()}}

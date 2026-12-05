@@ -1,0 +1,12 @@
+/* BillKora NOVA 4 - package photos + top loading bar. Visual only. */
+.grid>.pk:nth-child(5n+1){--pk:var(--n14);--pp:30% 50%}
+.grid>.pk:nth-child(5n+2){--pk:var(--n02);--pp:center 90%}
+.grid>.pk:nth-child(5n+3){--pk:var(--n14);--pp:85% 40%}
+.grid>.pk:nth-child(5n+4){--pk:var(--n02);--pp:20% 88%}
+.grid>.pk:nth-child(5n+5){--pk:var(--n14);--pp:55% 70%}
+.pk::before{filter:saturate(.7) contrast(1.1);border-bottom:3px solid var(--cu)}
+.pk{transition:transform .22s,box-shadow .22s}
+.pk:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(42,36,24,.16)}
+#nvBar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#e8643c,#ff8a5c);z-index:99999;pointer-events:none;opacity:0}
+#nvBar.go{opacity:1;width:100%;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+#nvBar.done{opacity:0;transition:opacity .35s .1s}

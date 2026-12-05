@@ -1,0 +1,51 @@
+/* BillKora NOVA 2 - premium layer. Visual only. */
+.pd-wel::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(232,100,60,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(232,100,60,.07) 1px,transparent 1px);background-size:34px 34px;animation:nvGrid 14s linear infinite;pointer-events:none}
+@keyframes nvGrid{to{background-position:34px 34px}}
+.pd-wel{min-height:128px}
+.pd-wel>*{position:relative;z-index:1}
+.nv-clock{text-align:right;color:#fff;font-family:Bahnschrift,"Segoe UI";margin-left:auto;margin-right:18px}
+.nv-clock b{display:block;font-size:34px;font-weight:600;letter-spacing:1px;line-height:1}
+.nv-clock b i{font-style:normal;color:var(--cu2);animation:nvBl 1s steps(2) infinite}
+@keyframes nvBl{50%{opacity:.2}}
+.nv-clock small{display:block;margin-top:6px;color:#aeb7c2;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.pd-wel .pd-date{align-self:center}
+
+.card,.pd-k{position:relative}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(232,100,60,.11),transparent 62%)}
+.card:hover::before{opacity:1}
+.pd-k::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.09),transparent 65%)}
+.pd-k:hover::after{opacity:1}
+.pd-k{will-change:transform;transition:transform .15s ease-out,box-shadow .25s}
+
+.btn,.pd-pill,.pd-qa a{position:relative;overflow:hidden}
+.nv-rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:nvRip .6s ease-out forwards;pointer-events:none}
+@keyframes nvRip{to{transform:scale(4);opacity:0}}
+
+.nv-ill{height:112px;border-radius:12px;margin-bottom:12px;position:relative;overflow:hidden;border:1px solid #232a33;background:linear-gradient(180deg,rgba(14,17,21,.15),rgba(14,17,21,.8)),url(images/technician.jpg) center/cover}
+.nv-ill.i2{background:linear-gradient(180deg,rgba(14,17,21,.15),rgba(14,17,21,.8)),url(images/ref1.webp) center/cover}
+.nv-ill::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--cu),transparent);animation:nvScan 3.2s ease-in-out infinite}
+@keyframes nvScan{0%{top:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:100%;opacity:0}}
+
+.pt{min-height:96px;display:flex;align-items:center}
+.pt::after{display:block;content:"BILLKORA  /  ISP ERP";position:absolute;right:28px;top:50%;left:auto;width:auto;height:auto;transform:translateY(-50%);background:none;border-radius:0;font:600 11px Bahnschrift,"Segoe UI";letter-spacing:3px;color:#ffffff55}
+body[data-pg=customers] .pt{background-image:linear-gradient(100deg,rgba(14,17,21,.96) 38%,rgba(14,17,21,.55)),url(images/technician.jpg)}
+body[data-pg=requests] .pt{background-image:linear-gradient(100deg,rgba(14,17,21,.96) 38%,rgba(14,17,21,.55)),url(images/ref2.webp)}
+body[data-pg=packages] .pt{background-image:linear-gradient(100deg,rgba(14,17,21,.96) 38%,rgba(14,17,21,.55)),url(images/router.jpg)}
+body[data-pg=billing] .pt{background-image:linear-gradient(100deg,rgba(14,17,21,.96) 38%,rgba(14,17,21,.55)),url(images/ref3.webp)}
+body[data-pg=payments] .pt{background-image:linear-gradient(100deg,rgba(14,17,21,.96) 38%,rgba(14,17,21,.55)),url(images/ref4.webp)}
+body[data-pg=support] .pt{background-image:linear-gradient(100deg,rgba(14,17,21,.96) 38%,rgba(14,17,21,.55)),url(images/technician.jpg)}
+body[data-pg=field] .pt{background-image:linear-gradient(100deg,rgba(14,17,21,.96) 38%,rgba(14,17,21,.55)),url(images/technician.jpg)}
+body[data-pg=inventory] .pt{background-image:linear-gradient(100deg,rgba(14,17,21,.96) 38%,rgba(14,17,21,.55)),url(images/ref5.webp)}
+body[data-pg=reports] .pt{background-image:linear-gradient(100deg,rgba(14,17,21,.96) 38%,rgba(14,17,21,.55)),url(images/ref6.webp)}
+body[data-pg=hrm] .pt{background-image:linear-gradient(100deg,rgba(14,17,21,.96) 38%,rgba(14,17,21,.55)),url(images/ref1.webp)}
+body[data-pg=settings] .pt{background-image:linear-gradient(100deg,rgba(14,17,21,.96) 38%,rgba(14,17,21,.55)),url(images/server-room.jpg)}
+
+.pk{padding-top:0!important;overflow:hidden}
+.pk::before{content:"";display:block;height:92px;margin:0 -20px 14px;background:linear-gradient(180deg,rgba(14,17,21,.1),rgba(14,17,21,.7)),url(images/router.jpg) center/cover;position:static;opacity:1;border-radius:0;inset:auto;pointer-events:auto}
+.pk:hover::before{opacity:1}
+.card.stat{border-left:4px solid var(--cu)!important}
+.card.stat .ic{background:#e8643c1a;color:var(--cu);border-radius:12px}
+.card.stat b{font-family:Bahnschrift,"Segoe UI";letter-spacing:.3px}
+.grid>.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(42,36,24,.12)}
+.er-mod{border-left:4px solid var(--cu)!important}
+.er-ph{background:#e8643c1f;color:var(--cu)}

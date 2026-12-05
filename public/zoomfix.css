@@ -1,0 +1,4 @@
+/* BillKora ZOOMFIX - change .62 to .55 (smaller) or .7 (bigger) if needed. */
+html{zoom:.62}
+body{min-height:calc(100vh / .62)}
+.side{height:calc(100vh / .62)!important;max-height:calc(100vh / .62)!important;overflow-y:auto}

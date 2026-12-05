@@ -1,4 +1,5 @@
 const net=require('net');
+const LOGW=(o,cmds)=>{const w=cmds.filter(c=>/\/(add|set|remove|enable|disable)$/.test(String(c[0])));if(!w.length)return;const fs=require('fs'),p=require('path');const f=p.join(__dirname,'data','router-writes.log');const t=new Date().toISOString().replace('T',' ').slice(0,19);fs.appendFileSync(f,w.map(c=>t+' '+o.host+' '+c[0]+' '+c.slice(1).filter(x=>!/^=password=/.test(x)).join(' ')).join('\n')+'\n')};
 function enc(n){
  if(n<0x80)return Buffer.from([n]);
  if(n<0x4000)return Buffer.from([(n>>8)|0x80,n&255]);
@@ -7,7 +8,7 @@ function enc(n){
  return Buffer.from([0xF0,(n>>24)&255,(n>>16)&255,(n>>8)&255,n&255]);
 }
 function sent(words){const a=[];words.forEach(w=>{const b=Buffer.from(String(w),'utf8');a.push(enc(b.length),b)});a.push(Buffer.from([0]));return Buffer.concat(a)}
-function run(o,cmds){
+function run(o,cmds){try{LOGW(o,cmds)}catch(e){}
  return new Promise((resolve,reject)=>{
   const sock=new net.Socket(),all=[['/login','=name='+(o.user||''),'=password='+(o.pass||'')]].concat(cmds);
   let buf=Buffer.alloc(0),words=[],idx=-1,cur=[],trap=null,dead=false;const results=[];
@@ -80,7 +81,7 @@ async function enable(d,name){
 async function push(d,u){
  const r=await call(d,[['/ppp/secret/print','?name='+u.name]]);
  const f=['=password='+u.pass];if(u.profile)f.push('=profile='+u.profile);if(u.pool)f.push('=remote-address='+u.pool);f.push('=disabled='+(u.disabled?'yes':'no'));
- if(r[0].length){await call(d,[['/ppp/secret/set','=.id='+r[0][0]['.id']].concat(f)]);return 'updated'}
+ if(r[0].length){return 'already on the router, left unchanged'}
  await call(d,[['/ppp/secret/add','=name='+u.name,'=service=pppoe'].concat(f).concat(u.comment?['=comment='+u.comment]:[])]);return 'created';
 }
 module.exports={run,dev,live,catalog,users,disable,enable,push};

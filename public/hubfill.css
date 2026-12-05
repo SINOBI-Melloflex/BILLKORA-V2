@@ -1,0 +1,34 @@
+/* BillKora HUBFILL - photo block under Migration panel + footer. Visual only. Migration content untouched. */
+.hf{margin:22px 0 14px}
+.hf-hero{position:relative;overflow:hidden;border-radius:18px;min-height:240px;background:#0d1014;border:1px solid #232a33;border-left:6px solid #e8643c;display:flex;align-items:center;padding:34px 38px;color:#fff;box-shadow:0 16px 34px rgba(18,21,26,.22)}
+.hf-sl{position:absolute;inset:0;z-index:0}
+.hf-s{position:absolute;inset:-4%;background:linear-gradient(rgba(232,100,60,.08),rgba(14,17,21,.3)),var(--i) var(--p,center)/cover;filter:saturate(.8) contrast(1.05);opacity:0;animation:hfF 18s infinite}
+.hf-s:nth-child(2){animation-delay:6s}.hf-s:nth-child(3){animation-delay:12s}
+@keyframes hfF{0%{opacity:0;transform:scale(1.02)}6%{opacity:1}33%{opacity:1}40%{opacity:0;transform:scale(1.1)}100%{opacity:0;transform:scale(1.1)}}
+.hf-ov{position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,#0d1014 26%,rgba(13,16,20,.84) 55%,rgba(13,16,20,.3))}
+.hf-ov::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(232,100,60,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(232,100,60,.07) 1px,transparent 1px);background-size:34px 34px;animation:hfG 14s linear infinite}
+@keyframes hfG{to{background-position:34px 34px}}
+.hf-tx{position:relative;z-index:2;max-width:46%}
+.hf-tx small{display:block;font:600 11px Bahnschrift,"Segoe UI",Arial;letter-spacing:3px;color:#ff8a5c}
+.hf-tx h3{font:700 28px Bahnschrift,"Segoe UI",Arial;margin:8px 0 8px;letter-spacing:.2px;color:#fff}
+.hf-tx p{color:#b4bdc9;font-size:13px;line-height:1.65;margin:0 0 14px}
+.hf-ch{display:flex;flex-wrap:wrap;gap:8px}
+.hf-ch span{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff22;font:600 11px Bahnschrift,"Segoe UI",Arial;letter-spacing:.8px;color:#e7eaee}
+.hf-ch i{width:7px;height:7px;border-radius:50%;background:#3fd1c4;animation:hfP 2s infinite}
+@keyframes hfP{0%,100%{box-shadow:0 0 0 0 #3fd1c488}50%{box-shadow:0 0 0 6px #3fd1c400}}
+.hf-fl{position:absolute;right:28px;top:50%;transform:translateY(-50%);width:40%;z-index:2}
+.hf-fl svg{width:100%;height:auto;display:block;font-family:Bahnschrift,"Segoe UI",Arial}
+.hf-fl .fl{stroke-dasharray:5 10;animation:hfD 1.2s linear infinite}
+@keyframes hfD{to{stroke-dashoffset:-30}}
+.hf-row{display:flex;gap:12px;height:180px;margin-top:12px}
+.hf-row div{position:relative;flex:1;border-radius:16px;overflow:hidden;color:#fff;border:1px solid #232a33;background:#12151a;transition:flex .55s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.hf-row div::before{content:"";position:absolute;inset:0;background:var(--g) var(--gp,center)/cover;filter:saturate(.75) brightness(.8);transition:transform .8s ease,filter .5s}
+.hf-row div::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,17,21,0) 30%,rgba(14,17,21,.93))}
+.hf-row div:hover{flex:2.4;box-shadow:0 18px 36px rgba(18,21,26,.3)}
+.hf-row div:hover::before{transform:scale(1.07);filter:saturate(1) brightness(1)}
+.hf-row .gn{position:absolute;top:13px;left:15px;z-index:2;font:600 10px Bahnschrift,"Segoe UI",Arial;letter-spacing:2.5px;color:#ff8a5c}
+.hf-row .gt{position:absolute;left:16px;right:16px;bottom:14px;z-index:2}
+.hf-row .gt b{display:block;font:700 16px Bahnschrift,"Segoe UI",Arial;white-space:nowrap}
+.hf-row .gt small{display:block;margin-top:3px;color:#c4ccd6;font-size:12px;max-height:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-height .4s,opacity .4s}
+.hf-row div:hover .gt small{max-height:40px;opacity:1}
+@media(max-width:1000px){.hf-fl{display:none}.hf-tx{max-width:90%}.hf-row{height:140px}}
