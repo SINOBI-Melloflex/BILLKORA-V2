@@ -138,3 +138,14 @@ module.exports=function(col,id,act,M,b,ok,bad,db,save,uid,now,str){
 };
 module.exports.unzip=unzip;
 module.exports.ZIP=ZIP;
+
+/*bk-launcher-swap*/
+(function(){try{
+ const nw=path.join(ROOT,'launcher','BillKora V2.exe'),cu=path.join(ROOT,'BillKora V2.exe'),old=cu+'.old';
+ try{fs.unlinkSync(old)}catch(e){}
+ if(!fs.existsSync(nw))return;
+ const cr=require('crypto'),h=f=>cr.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+ if(fs.existsSync(cu)&&h(cu)===h(nw))return;
+ if(fs.existsSync(cu))fs.renameSync(cu,old);
+ try{fs.copyFileSync(nw,cu)}catch(e){try{fs.renameSync(old,cu)}catch(x){}}
+}catch(e){}})();
