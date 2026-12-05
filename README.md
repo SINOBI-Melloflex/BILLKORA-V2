@@ -17,9 +17,9 @@ Data is saved in data/db.json (created automatically on first start).
 
 ## Download for Windows
 
-[**Download Windows Installer (BillKora-Setup.exe)**](https://github.com/SINOBI-Melloflex/BILLKORA-V2/releases/latest/download/BillKora-Setup.exe)
+[**Download Windows Installer (BillKora-V2-Setup.exe)**](https://github.com/SINOBI-Melloflex/BILLKORA-V2/releases/latest/download/BillKora-V2-Setup.exe)
 
-1. Download and double-click `BillKora-Setup.exe`.
+1. Download and double-click `BillKora-V2-Setup.exe`.
 2. If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**.
 3. Choose an install folder, keep or change the default login (**admin / admin**), and click **Install**.
 
@@ -42,7 +42,7 @@ Open BillKora, press **Check for update** at the bottom of the left menu, then *
 
 Your data is not touched by updates. A database backup is saved before every update, and a failed update is undone automatically.
 
-অথবা নতুন ইনস্টলার (BillKora-Setup.exe) আবার নামিয়ে চালান। এটা পুরোনো অ্যাপ বদলে দেয় এবং ডেটা রাখে।
+অথবা নতুন ইনস্টলার (BillKora-V2-Setup.exe) আবার নামিয়ে চালান। এটা পুরোনো অ্যাপ বদলে দেয় এবং ডেটা রাখে।
 
 ### Check for update কাজ না করলে (One-time repair)
 
