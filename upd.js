@@ -19,7 +19,7 @@ const fetch=async(u,o)=>{
  }
  throw new Error('Could not reach GitHub ('+((last&&(last.code||last.message))||'unknown')+'). Check the internet connection of this computer.');
 };
-const fs=require('fs'),path=require('path'),cp=require('child_process'),zlib=require('zlib');
+const fs=require('fs'),path=require('path'),cp=require('child_process'),zlib=require('zlib'),os=require('os');
 const ROOT=__dirname,REPO='SINOBI-Melloflex/BILLKORA-V2',BR='main';
 const RAW='https://raw.githubusercontent.com/'+REPO+'/'+BR+'/package.json';
 const ZIP='https://github.com/'+REPO+'/archive/refs/heads/'+BR+'.zip';
@@ -68,7 +68,7 @@ const skip=rel=>{const parts=rel.split('/'),top=parts[0].toLowerCase();
 const soft=rel=>/^BillKora-App\./i.test(rel);
 let busy=0;
 async function apply(){
- if(busy&&Date.now()-busy<300000)throw new Error('An update is already running. Please wait a few minutes and try again.');
+ if(busy&&Date.now()-busy<60000)throw new Error('An update is already running. Please wait a few minutes and try again.');
  busy=Date.now();
  const tmp=path.join(ROOT,'update-tmp');
  try{
@@ -115,15 +115,20 @@ async function apply(){
    for(const d of done.reverse()){try{if(d.bak)fs.copyFileSync(d.bak,d.dest);else fs.unlinkSync(d.dest)}catch(x){}}
    throw new Error('Update failed and was undone: '+e.message);
   }
-  return{ok:true,version:zv,restarting:true};
+  busy=0;return{ok:true,version:zv,restarting:true};
  }catch(e){busy=0;throw e}
  finally{try{fs.rmSync(tmp,{recursive:true,force:true})}catch(e){}}
 }
 const RESTART="setTimeout(function(){require('child_process').spawn(process.argv[1],['server.js'],{cwd:process.argv[2],detached:true,stdio:'ignore',windowsHide:true}).unref();process.exit(0)},2500)";
+const PSX=(process.env.SystemRoot||'C:\\Windows')+'\\System32\\WindowsPowerShell\\v1.0\\powershell.exe';
 function restart(){
  if(process.env.BK_NO_RESTART)return;
- try{cp.spawn(process.execPath,['-e',RESTART,process.execPath,ROOT],{detached:true,stdio:'ignore',windowsHide:true}).unref()}catch(e){}
- setTimeout(()=>process.exit(0),300);
+ try{
+  const f=path.join(os.tmpdir(),'bk-restart.ps1');
+  fs.writeFileSync(f,"Start-Sleep -Seconds 4\r\nStart-Process -FilePath '"+process.execPath+"' -ArgumentList 'server.js' -WorkingDirectory '"+ROOT+"' -WindowStyle Hidden\r\n");
+  cp.spawn(PSX,['-NoProfile','-ExecutionPolicy','Bypass','-WindowStyle','Hidden','-File',f],{detached:true,stdio:'ignore',windowsHide:true}).unref();
+ }catch(e){}
+ setTimeout(()=>process.exit(0),1000);
 }
 module.exports=function(col,id,act,M,b,ok,bad,db,save,uid,now,str){
  if(col==='updver'&&M==='GET'){ok({version:cur()});return true}
