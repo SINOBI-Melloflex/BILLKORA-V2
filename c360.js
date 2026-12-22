@@ -159,7 +159,7 @@ module.exports.jobs=function(getDb,save){
    for(const c of db.customers){
     if(!c.routerPending)continue;
     const r=await applyRouter(db,c,c.routerPending==='enable');
-    if(r.err){c.lastErr=String(r.err).slice(0,120);ch=true;break}
+    if(r.err){c.lastErr=String(r.err).slice(0,120);ch=true;if(/Cannot connect|did not answer|Login failed|closed/i.test(r.err))break;continue}
     delete c.routerPending;delete c.lastErr;ch=true;
    }
    if(ch)save();

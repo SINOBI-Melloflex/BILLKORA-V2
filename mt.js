@@ -66,20 +66,24 @@ async function users(d){
  const r=await call(d,[['/ppp/secret/print'],['/ppp/active/print']]);const active={};r[1].forEach(a=>{active[a.name]=a});
  return{secrets:r[0],active};
 }
+async function find(d,name){
+ const r=await call(d,[['/ppp/secret/print','?name='+name]]);if(r[0].length)return r[0][0];
+ const a=await call(d,[['/ppp/secret/print']]),m=a[0].filter(s=>String(s.name).toLowerCase()===String(name).toLowerCase());return m.length===1?m[0]:null;
+}
 async function disable(d,name){
- const r=await call(d,[['/ppp/secret/print','?name='+name],['/ppp/active/print','?name='+name]]);
+ const s=await find(d,name),r=[s?[s]:[],s?(await call(d,[['/ppp/active/print','?name='+s.name]]))[0]:[]];
  if(!r[0].length)throw new Error('User "'+name+'" is not on the router yet (press Push to Router first)');
  const c=[['/ppp/secret/set','=.id='+r[0][0]['.id'],'=disabled=yes']];
  r[1].forEach(a=>c.push(['/ppp/active/remove','=.id='+a['.id']]));
  await call(d,c);return r[1].length;
 }
 async function enable(d,name){
- const r=await call(d,[['/ppp/secret/print','?name='+name]]);
+ const s=await find(d,name),r=[s?[s]:[]];
  if(!r[0].length)throw new Error('User "'+name+'" is not on the router yet (press Push to Router first)');
  await call(d,[['/ppp/secret/set','=.id='+r[0][0]['.id'],'=disabled=no']]);return true;
 }
 async function push(d,u){
- const r=await call(d,[['/ppp/secret/print','?name='+u.name]]);
+ const s=await find(d,u.name),r=[s?[s]:[]];
  const f=['=password='+u.pass];if(u.profile)f.push('=profile='+u.profile);if(u.pool)f.push('=remote-address='+u.pool);f.push('=disabled='+(u.disabled?'yes':'no'));
  if(r[0].length){return 'already on the router, left unchanged'}
  await call(d,[['/ppp/secret/add','=name='+u.name,'=service=pppoe'].concat(f).concat(u.comment?['=comment='+u.comment]:[])]);return 'created';

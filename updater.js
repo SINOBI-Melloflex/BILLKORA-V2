@@ -131,6 +131,7 @@ function send(res,code,obj){
   res.end(JSON.stringify(obj));
 }
 function route(req,res){
+  if(!(global.bkIsAdmin&&global.bkIsAdmin(req)))return send(res,401,{error:'Please login first'});
   const u=req.url.split('?')[0];
   if(u==='/api/update/check'&&req.method==='GET'){
     check().then(c=>send(res,200,{current:c.current,latest:c.latest,available:c.available,notes:c.notes})).catch(e=>send(res,500,{error:e.message}));
